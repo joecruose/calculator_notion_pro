@@ -46,7 +46,7 @@
     border: 1px solid var(--block-border);
     border-radius: 24px;
     width: min(340px, 100vw);
-    height: min(640px, 100vh);
+    height: min(560px, 100vh);
     display: flex; flex-direction: column;
     overflow: hidden; position: relative;
     box-shadow: 0 4px 16px rgba(0,0,0,0.15);
@@ -87,6 +87,7 @@
   .loc-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .h-title { font-size: 15px; font-weight: 700; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .h-sub { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+  .h-sub:empty { display: none; }
 
   .hr { display: none; align-items: center; gap: 4px; }
   .widget[data-view="calc"] .hr-calc,
@@ -102,7 +103,7 @@
   /* ── VIEWS ─────────────────────────────────────────────────── */
   .content { flex: 1; position: relative; overflow: hidden; min-height: 0; }
   .view {
-    position: absolute; inset: 0; padding: 12px 18px 18px;
+    position: absolute; inset: 0; padding: 12px 18px 16px;
     display: flex; flex-direction: column; min-height: 0;
     opacity: 0; pointer-events: none; transform: translateY(6px);
     transition: opacity 0.28s var(--sp), transform 0.28s var(--sp);
@@ -119,11 +120,11 @@
     border: 1px solid color-mix(in srgb, var(--block-bg) 72%, black);
     box-shadow: inset 0 3px 8px rgba(0,0,0,0.14);
     border-radius: 18px; padding: 10px 14px 12px;
-    height: 124px; flex-shrink: 0;
+    height: 112px; flex-shrink: 0;
     display: flex; flex-direction: column; justify-content: space-between;
     position: relative;
   }
-  .tags { display: flex; align-items: center; gap: 6px; height: 18px; }
+  .tags { display: flex; align-items: center; gap: 6px; height: 16px; }
   .tag { font-size: 9.5px; font-weight: 700; letter-spacing: 0.6px; color: var(--text-muted); background: var(--s2); border-radius: 6px; padding: 2px 6px; text-transform: uppercase; }
   .tag[hidden] { display: none; }
   .tag.dim { opacity: 0.55; }
@@ -134,23 +135,23 @@
 
   .expr {
     font-size: 15px; font-weight: 500; color: var(--text-muted); text-align: right;
-    white-space: nowrap; overflow-x: auto; scrollbar-width: none; height: 22px; line-height: 22px;
+    white-space: nowrap; overflow-x: auto; scrollbar-width: none; height: 20px; line-height: 20px;
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px); mask-image: linear-gradient(to right, transparent 0, #000 22px);
   }
   .expr::-webkit-scrollbar { display: none; }
   .result {
-    font-family: var(--font-num); font-weight: 700; font-size: 54px; line-height: 1.05;
+    font-family: var(--font-num); font-weight: 700; font-size: 46px; line-height: 1.05;
     text-align: right; white-space: nowrap; overflow: hidden; cursor: pointer;
     font-variant-numeric: tabular-nums; letter-spacing: -0.5px; transition: opacity 0.2s ease;
   }
   .result.live { opacity: 0.6; }
-  .result.err { font-family: var(--font-ui); font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 54px; opacity: 1; }
+  .result.err { font-family: var(--font-ui); font-size: 16px; font-weight: 600; letter-spacing: 0; line-height: 48px; opacity: 1; }
   .result.pop { animation: pop 0.28s var(--sp); }
   @keyframes pop { from { opacity: 0.2; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
   /* ── MEMORY ROW ────────────────────────────────────────────── */
-  .mem-row { display: flex; justify-content: space-between; margin: 6px 0 4px; flex-shrink: 0; }
-  .mem-btn { background: transparent; border: none; color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.4px; width: 25%; padding: 5px 0; border-radius: 8px; cursor: pointer; transition: background 0.18s ease, color 0.18s ease, transform 0.15s var(--sp); }
+  .mem-row { display: flex; justify-content: space-between; margin: 4px 0 2px; flex-shrink: 0; }
+  .mem-btn { background: transparent; border: none; color: var(--text-muted); font-size: 11px; font-weight: 700; letter-spacing: 0.4px; width: 25%; padding: 4px 0; border-radius: 8px; cursor: pointer; transition: background 0.18s ease, color 0.18s ease, transform 0.15s var(--sp); }
   .mem-btn:hover { background: var(--s1); color: var(--text-main); }
   .mem-btn:active { transform: scale(0.92); }
   .mem-btn:disabled { opacity: 0.3; pointer-events: none; }
@@ -159,7 +160,7 @@
   .sci-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s var(--sp), margin 0.4s var(--sp); flex-shrink: 0; }
   .sci-wrap.open { grid-template-rows: 1fr; margin-bottom: 8px; }
   .sci-inner { overflow: hidden; min-height: 0; }
-  .sci { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 33px; gap: 6px; }
+  .sci { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 30px; gap: 6px; }
   .pad { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(5, minmax(30px, 1fr)); gap: 8px; }
 
   .k {
@@ -204,23 +205,27 @@
   .tab { flex: 1; position: relative; z-index: 1; background: transparent; border: none; color: var(--text-muted); padding: 8px 0; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: color 0.25s ease; }
   .tab.active { color: var(--block-bg); cursor: default; }
 
-  .pane { display: none; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .pane { display: none; flex-direction: column; gap: 8px; margin-top: 12px; }
   .pane.active { display: flex; }
 
-  .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px; padding: 0 18px 2px; flex-shrink: 0; }
-  .chips::-webkit-scrollbar { display: none; }
+  .chips { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 6px; flex-shrink: 0; }
+  .chips .chip { padding: 7px 0; border-radius: 12px; text-align: center; }
   .chip { flex-shrink: 0; background: var(--s1); border: 1px solid transparent; color: var(--text-muted); font-size: 11.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; }
   .chip:hover { background: var(--s2); color: var(--text-main); }
   .chip.active { background: var(--text-main); color: var(--block-bg); }
 
   .field { display: flex; align-items: center; gap: 8px; background: var(--s1); border: 1px solid transparent; border-radius: 16px; padding: 10px 10px 10px 14px; transition: border-color 0.2s ease; }
   .field:focus-within { border-color: var(--block-border); }
-  .big-in, .big-out { flex: 1; min-width: 0; font-family: var(--font-num); font-size: 30px; font-weight: 600; line-height: 1.2; color: var(--text-main); background: transparent; border: none; outline: none; font-variant-numeric: tabular-nums; }
+  .big-in, .big-out { flex: 1; min-width: 0; font-family: var(--font-num); font-size: 28px; font-weight: 600; line-height: 1.2; color: var(--text-main); background: transparent; border: none; outline: none; font-variant-numeric: tabular-nums; }
   .big-out { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sel { position: relative; flex-shrink: 0; }
-  .sel::after { content: ''; position: absolute; right: 11px; top: 50%; width: 5px; height: 5px; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
-  select { appearance: none; -webkit-appearance: none; background: var(--s2); color: var(--text-main); border: none; border-radius: 10px; padding: 9px 28px 9px 11px; font-size: 12px; font-weight: 600; cursor: pointer; max-width: 118px; }
+  .sel { position: relative; flex-shrink: 0; background: var(--s2); border-radius: 10px; transition: background 0.2s ease; }
+  .sel:hover { background: var(--sh); }
+  .sel:has(select:focus-visible) { outline: 2px solid var(--text-main); outline-offset: 2px; }
+  .sel::after { content: ''; position: absolute; right: 12px; top: 50%; width: 5px; height: 5px; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  .sel-label { display: block; min-width: 68px; max-width: 108px; padding: 9px 30px 9px 13px; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sel select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; }
   select option { background: var(--block-bg); color: var(--text-main); }
+  .unit { flex-shrink: 0; min-width: 68px; text-align: center; padding: 9px 13px; font-size: 13px; font-weight: 600; color: var(--text-muted); background: var(--s2); border-radius: 10px; white-space: nowrap; }
 
   .swap-row { display: flex; justify-content: center; margin: -4px 0; position: relative; z-index: 2; }
   .swap { background: var(--block-bg); border: 1px solid var(--block-border); color: var(--text-muted); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: color 0.2s ease, transform 0.35s var(--sp); }
@@ -237,13 +242,16 @@
   .act.primary:hover { opacity: 0.9; background: var(--text-main); }
 
   .card { background: var(--s1); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-  .q { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
   .mini { width: 62px; background: var(--s2); border: 1px solid transparent; border-radius: 9px; padding: 6px 8px; color: var(--text-main); font-family: var(--font-num); font-size: 16px; font-weight: 500; text-align: center; outline: none; transition: border-color 0.2s ease; }
   .mini:focus { border-color: var(--block-border); }
   .ans { font-family: var(--font-num); font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .ans small { font-family: var(--font-ui); font-size: 11px; font-weight: 500; color: var(--text-muted); margin-left: 8px; }
 
-  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; min-height: 30px; margin-top: -4px; margin-right: -6px; }
+  .btn-icon.on { background: var(--text-main); color: var(--block-bg); }
+  .btn-icon.on:hover { background: var(--text-main); color: var(--block-bg); opacity: 0.9; }
+  .chip-row { display: flex; gap: 6px; align-items: center; }
+  #tpChips .chip { flex: 1; text-align: center; padding: 8px 0; }
+  #tpChips .mini { flex: 1; width: auto; min-width: 0; padding: 8px 4px; border-radius: 999px; font-size: 12px; font-family: var(--font-ui); font-weight: 600; }
   .stepper { display: flex; align-items: center; gap: 10px; }
   .step-btn { width: 30px; height: 30px; border-radius: 50%; background: var(--s2); border: none; color: var(--text-main); font-size: 17px; font-weight: 600; cursor: pointer; transition: transform 0.12s ease, background 0.2s ease; }
   .step-btn:hover { background: var(--sh); }
@@ -338,8 +346,7 @@
       <div class="h-list" id="histList"></div>
       <div class="empty" id="histEmpty">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 15.5 14"/></svg>
-        <h3>No calculations yet</h3>
-        <p>Press = on the calculator and your results will show up here.</p>
+        <h3>No history yet</h3>
       </div>
     </div>
 
@@ -357,39 +364,40 @@
         <div class="chips" id="cvChips"></div>
         <div class="field">
           <input class="big-in" id="cvVal" inputmode="decimal" value="1" aria-label="Amount">
-          <div class="sel"><select id="cvFrom" aria-label="From unit"></select></div>
+          <div class="sel"><span class="sel-label" id="cvFromL">m</span><select id="cvFrom" aria-label="From unit"></select></div>
         </div>
         <div class="swap-row"><button class="swap" id="cvSwap" aria-label="Swap units">
           <svg viewBox="0 0 24 24"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>
         </button></div>
         <div class="field">
           <div class="big-out" id="cvOut">0</div>
-          <div class="sel"><select id="cvTo" aria-label="To unit"></select></div>
+          <div class="sel"><span class="sel-label" id="cvToL">ft</span><select id="cvTo" aria-label="To unit"></select></div>
         </div>
         <div class="note" id="cvNote"></div>
         <div class="actions">
           <button class="act" id="cvCopy">Copy</button>
-          <button class="act primary" id="cvInsert">Use in calculator</button>
+          <button class="act primary" id="cvInsert">Insert</button>
         </div>
       </div>
 
       <!-- Percent -->
       <div class="pane" id="pane-1">
-        <div class="card">
-          <div class="q">What is <input class="mini" data-p="1a" inputmode="decimal" value="15"> % of <input class="mini" data-p="1b" inputmode="decimal" value="240"></div>
-          <div class="ans" id="pr1">36</div>
+        <div class="chips" id="pcChips"></div>
+        <div class="field">
+          <input class="big-in" id="pcA" inputmode="decimal" aria-label="First value">
+          <span class="unit" id="pcAL"></span>
         </div>
-        <div class="card">
-          <div class="q"><input class="mini" data-p="2a" inputmode="decimal" value="45"> is what % of <input class="mini" data-p="2b" inputmode="decimal" value="180"></div>
-          <div class="ans" id="pr2">25%</div>
+        <div class="field">
+          <input class="big-in" id="pcB" inputmode="decimal" aria-label="Second value">
+          <span class="unit" id="pcBL"></span>
         </div>
-        <div class="card">
-          <div class="q">Change from <input class="mini" data-p="3a" inputmode="decimal" value="80"> to <input class="mini" data-p="3b" inputmode="decimal" value="100"></div>
-          <div class="ans" id="pr3">+25%</div>
+        <div class="field">
+          <div class="big-out" id="pcOut">—</div>
         </div>
-        <div class="card">
-          <div class="q">Price <input class="mini" data-p="4a" inputmode="decimal" value="120"> with <input class="mini" data-p="4b" inputmode="decimal" value="30"> % off</div>
-          <div class="ans" id="pr4">84</div>
+        <div class="note" id="pcNote"></div>
+        <div class="actions">
+          <button class="act" id="pcCopy">Copy</button>
+          <button class="act primary" id="pcInsert">Insert</button>
         </div>
       </div>
 
@@ -404,10 +412,10 @@
           <button class="chip" data-v="15">15%</button>
           <button class="chip active" data-v="18">18%</button>
           <button class="chip" data-v="20">20%</button>
-          <input class="mini" id="tpCustom" inputmode="decimal" placeholder="%" aria-label="Custom tip percent" style="width:56px">
+          <input class="mini" id="tpCustom" inputmode="decimal" placeholder="%" aria-label="Custom tip percent">
         </div>
         <div class="card" style="flex-direction:row; align-items:center; justify-content:space-between">
-          <span class="lbl">Split between</span>
+          <span class="lbl">People</span>
           <div class="stepper">
             <button class="step-btn" id="tpMinus" aria-label="Fewer people">−</button>
             <span class="step-val" id="tpPeople">1</span>
@@ -415,12 +423,16 @@
           </div>
         </div>
         <div class="card">
-          <div class="lbl">Each person pays</div>
+          <div class="card-head">
+            <span class="lbl">Per person</span>
+            <button class="btn-icon" id="tpRound" aria-label="Round up" aria-pressed="false" title="Round up">
+              <svg viewBox="0 0 24 24"><path d="M12 17V6M7 11l5-5 5 5M5 21h14"/></svg>
+            </button>
+          </div>
           <div class="ans" id="tpEach" style="font-size:38px">0.00</div>
           <div class="split-lines"><span>Tip</span><b id="tpTip">0.00</b></div>
           <div class="split-lines"><span>Total</span><b id="tpTotal">0.00</b></div>
         </div>
-        <div class="actions"><button class="act" id="tpRound">Round up each share</button></div>
       </div>
     </div>
 
@@ -578,7 +590,7 @@ const toRaw = v => String(parseFloat(Number(v).toPrecision(12)));
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-let CFG = { sci: false, rad: false, prec: 0, ts: true, dc: false, hi: true, tl: true, cu: true, sn: false, fc: 'USD', tc: 'EUR', tier: 'pro' };
+let CFG = { sci: false, rad: false, prec: 0, ts: true, dc: false, hi: true, tl: true, cu: true, fc: 'USD', tc: 'EUR', tier: 'pro' };
 
 const memStore = {};
 const store = {
@@ -623,18 +635,6 @@ function copyText(text) {
   toast('Copied');
 }
 
-let actx;
-function click() {
-  if (!CFG.sn) return;
-  try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
-    o.type = 'sine'; o.frequency.value = 1100;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.06);
-  } catch (e) {}
-}
-
 /* ════════════════════════════════════════════════════════════════
    CALCULATOR STATE
 ════════════════════════════════════════════════════════════════ */
@@ -658,8 +658,8 @@ function curVal() {
 }
 
 function fit() {
-  let size = 54; resEl.style.fontSize = size + 'px';
-  while (resEl.scrollWidth > resEl.clientWidth && size > 22) { size -= 2; resEl.style.fontSize = size + 'px'; }
+  let size = 46; resEl.style.fontSize = size + 'px';
+  while (resEl.scrollWidth > resEl.clientWidth && size > 20) { size -= 2; resEl.style.fontSize = size + 'px'; }
 }
 
 function render(pop) {
@@ -838,7 +838,6 @@ function setInv(v) {
 }
 
 function press(id) {
-  click();
   if (/^\d$/.test(id)) return digit(id);
   switch (id) {
     case '+': case '−': case '×': case '÷': return ins(id, 'op');
@@ -909,14 +908,14 @@ $('#copyBtn').addEventListener('click', () => { const v = curVal(); if (v !== nu
    NAVIGATION
 ════════════════════════════════════════════════════════════════ */
 const widget = $('#widget'), backBtn = $('#backBtn');
-const TITLES = { calc: ['Calculator', null], history: ['History', 'Recent calculations'], tools: ['Tools', 'Convert · Percent · Tip'] };
+const TITLES = { calc: ['Calculator', null], history: ['History', ''], tools: ['Tools', ''] };
 function updateSub() { if (view === 'calc') $('#hSub').textContent = CFG.sciOn ? 'Scientific' : 'Basic'; }
 function go(v) {
   view = v; widget.dataset.view = v;
   $$('.view').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
   backBtn.classList.toggle('hidden', v === 'calc');
   $('#hTitle').textContent = TITLES[v][0];
-  $('#hSub').textContent = TITLES[v][1] || (CFG.sciOn ? 'Scientific' : 'Basic');
+  $('#hSub').textContent = v === 'calc' ? (CFG.sciOn ? 'Scientific' : 'Basic') : '';
   if (v === 'history') renderHistory();
   if (v === 'tools') initTools();
 }
@@ -958,6 +957,12 @@ const CUR_NAMES = { AUD: 'Australian Dollar', BGN: 'Bulgarian Lev', BRL: 'Brazil
 let cv = { cat: 'length', from: 'm', to: 'ft', rates: null, status: '' };
 let toolsReady = false, tipPct = 18, tipPeople = 1, tipRound = false;
 
+const shortDate = d => { try { return new Date(d + 'T00:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); } catch (e) { return d; } };
+function fitField(el, max, min) {
+  let size = max; el.style.fontSize = size + 'px';
+  while (el.scrollWidth > el.clientWidth && size > min) { size -= 1; el.style.fontSize = size + 'px'; }
+}
+
 async function loadRates() {
   const c = store.get('rates', null);
   if (c && Date.now() - c.ts < 6 * 3600e3) return { rates: c.rates, date: c.date, stale: false };
@@ -971,19 +976,19 @@ async function loadRates() {
   } catch (e) { return c ? { rates: c.rates, date: c.date, stale: true } : null; }
 }
 
+function setSelLabels() { $('#cvFromL').textContent = cv.from || ''; $('#cvToL').textContent = cv.to || ''; }
 function fillSelects() {
   const f = $('#cvFrom'), t = $('#cvTo'); f.innerHTML = ''; t.innerHTML = '';
   let list;
-  if (cv.cat === 'currency') {
-    const codes = cv.rates ? Object.keys(cv.rates).sort() : [];
-    list = codes.map(c => [c, CUR_NAMES[c] || c]);
-  } else list = UNITS[cv.cat].u;
+  if (cv.cat === 'currency') list = (cv.rates ? Object.keys(cv.rates).sort() : []).map(c => [c, CUR_NAMES[c] || c]);
+  else list = UNITS[cv.cat].u;
   list.forEach(([id, name]) => {
     [f, t].forEach(sel => { const o = document.createElement('option'); o.value = id; o.textContent = cv.cat === 'currency' ? `${id}  ${name}` : `${name} (${id})`; sel.appendChild(o); });
   });
   f.value = cv.from; t.value = cv.to;
   if (!f.value && list.length) { cv.from = list[0][0]; f.value = cv.from; }
   if (!t.value && list.length) { cv.to = list[Math.min(1, list.length - 1)][0]; t.value = cv.to; }
+  setSelLabels();
 }
 function convertValue(v) {
   const c = cv.cat;
@@ -1002,20 +1007,25 @@ let cvResult = NaN;
 function cvUpdate() {
   const v = parseFloat($('#cvVal').value.replace(',', '.'));
   cvResult = Number.isFinite(v) ? convertValue(v) : NaN;
-  $('#cvOut').textContent = Number.isFinite(cvResult) ? fmtTool(cvResult, cv.cat === 'currency' ? 4 : 6) : '—';
+  const out = $('#cvOut');
+  out.textContent = Number.isFinite(cvResult) ? fmtTool(cvResult, cv.cat === 'currency' ? 4 : 6) : '—';
+  fitField(out, 28, 15);
   $('#cvNote').textContent = cv.status;
 }
+function savePair() { if (cv.cat === 'currency') store.set('pair', [cv.from, cv.to]); }
 async function setCat(cat) {
   cv.cat = cat;
   $$('#cvChips .chip').forEach(c => c.classList.toggle('active', c.dataset.c === cat));
   if (cat === 'currency') {
-    cv.status = 'Loading rates…'; cvUpdate();
+    cv.status = 'Loading…'; cvUpdate();
     const r = await loadRates();
     if (cv.cat !== 'currency') return;
-    if (!r) { cv.rates = null; cv.status = 'Rates need an internet connection.'; fillSelects(); cvUpdate(); return; }
+    if (!r) { cv.rates = null; cv.status = 'No connection'; fillSelects(); cvUpdate(); return; }
     cv.rates = r.rates;
-    cv.status = r.stale ? `Offline. Using rates from ${r.date}.` : `Rates from ${r.date} · Frankfurter (ECB)`;
-    cv.from = cv.rates[CFG.fc] ? CFG.fc : 'USD'; cv.to = cv.rates[CFG.tc] ? CFG.tc : 'EUR';
+    cv.status = (r.stale ? 'Offline · ' : 'Rates · ') + shortDate(r.date);
+    const pr = store.get('pair', null);
+    cv.from = pr && cv.rates[pr[0]] ? pr[0] : (cv.rates[CFG.fc] ? CFG.fc : 'USD');
+    cv.to = pr && cv.rates[pr[1]] ? pr[1] : (cv.rates[CFG.tc] ? CFG.tc : 'EUR');
   } else {
     cv.status = ''; [cv.from, cv.to] = UNITS[cat].d;
   }
@@ -1024,16 +1034,15 @@ async function setCat(cat) {
 function initConvert() {
   const chips = $('#cvChips'); chips.innerHTML = '';
   Object.keys(UNITS).forEach(k => {
-    if (k === 'currency' && !CFG.cu) return;
     const b = document.createElement('button'); b.className = 'chip'; b.dataset.c = k; b.textContent = UNITS[k].n;
     b.onclick = () => setCat(k); chips.appendChild(b);
   });
   $('#cvVal').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d.,-]/g, ''); cvUpdate(); });
-  $('#cvFrom').addEventListener('change', e => { cv.from = e.target.value; cvUpdate(); });
-  $('#cvTo').addEventListener('change', e => { cv.to = e.target.value; cvUpdate(); });
+  $('#cvFrom').addEventListener('change', e => { cv.from = e.target.value; setSelLabels(); savePair(); cvUpdate(); });
+  $('#cvTo').addEventListener('change', e => { cv.to = e.target.value; setSelLabels(); savePair(); cvUpdate(); });
   $('#cvSwap').addEventListener('click', e => {
     [cv.from, cv.to] = [cv.to, cv.from]; $('#cvFrom').value = cv.from; $('#cvTo').value = cv.to;
-    e.currentTarget.classList.toggle('spin'); cvUpdate();
+    setSelLabels(); savePair(); e.currentTarget.classList.toggle('spin'); cvUpdate();
   });
   $('#cvCopy').addEventListener('click', () => { if (Number.isFinite(cvResult)) copyText(toRaw(cvResult)); });
   $('#cvInsert').addEventListener('click', () => {
@@ -1044,14 +1053,44 @@ function initConvert() {
 }
 
 /* ── Percent ── */
-const pv = k => parseFloat(($(`[data-p="${k}"]`).value || '').replace(',', '.'));
-function percentUpdate() {
-  const a1 = pv('1a'), b1 = pv('1b'); $('#pr1').textContent = fmtTool(a1 / 100 * b1, 6);
-  const a2 = pv('2a'), b2 = pv('2b'); $('#pr2').textContent = b2 === 0 || !Number.isFinite(a2 / b2) ? '—' : fmtTool(a2 / b2 * 100, 4) + '%';
-  const a3 = pv('3a'), b3 = pv('3b'), c3 = (b3 - a3) / a3 * 100;
-  $('#pr3').textContent = a3 === 0 || !Number.isFinite(c3) ? '—' : (c3 > 0 ? '+' : '') + fmtTool(c3, 4) + '%';
-  const a4 = pv('4a'), b4 = pv('4b'), f4 = a4 * (1 - b4 / 100);
-  $('#pr4').innerHTML = Number.isFinite(f4) ? fmtTool(f4, 4) + `<small>You save ${fmtTool(a4 - f4, 4)}</small>` : '—';
+const PC = {
+  of:   { n: '% of',     a: '%',     b: 'of',    d: ['15', '240'], f: (a, b) => a / 100 * b },
+  what: { n: 'What %',   a: 'is',    b: 'of',    d: ['45', '180'], f: (a, b) => b === 0 ? NaN : a / b * 100, suf: '%' },
+  chg:  { n: 'Change',   a: 'from',  b: 'to',    d: ['80', '100'], f: (a, b) => a === 0 ? NaN : (b - a) / a * 100, suf: '%', plus: true },
+  off:  { n: 'Discount', a: 'price', b: '% off', d: ['120', '30'], f: (a, b) => a * (1 - b / 100), note: (a, b) => 'Save ' + fmtTool(a * b / 100, 4) }
+};
+let pc = { t: 'of', vals: {}, res: NaN };
+function pcUpdate() {
+  const T = PC[pc.t];
+  const a = parseFloat($('#pcA').value.replace(',', '.')), b = parseFloat($('#pcB').value.replace(',', '.'));
+  pc.vals[pc.t] = [$('#pcA').value, $('#pcB').value];
+  const r = Number.isFinite(a) && Number.isFinite(b) ? T.f(a, b) : NaN;
+  pc.res = Number.isFinite(r) ? r : NaN;
+  const out = $('#pcOut');
+  out.textContent = Number.isFinite(pc.res) ? (T.plus && pc.res > 0 ? '+' : '') + fmtTool(pc.res, 4) + (T.suf || '') : '—';
+  fitField(out, 28, 15);
+  $('#pcNote').textContent = T.note && Number.isFinite(pc.res) ? T.note(a, b) : '';
+}
+function setPc(t) {
+  pc.t = t; const T = PC[t];
+  $$('#pcChips .chip').forEach(c => c.classList.toggle('active', c.dataset.c === t));
+  $('#pcAL').textContent = T.a; $('#pcBL').textContent = T.b;
+  const v = pc.vals[t] || T.d; $('#pcA').value = v[0]; $('#pcB').value = v[1];
+  pcUpdate();
+}
+function initPercent() {
+  const chips = $('#pcChips'); chips.style.setProperty('--cols', 4);
+  Object.keys(PC).forEach(k => {
+    const b = document.createElement('button'); b.className = 'chip'; b.dataset.c = k; b.textContent = PC[k].n;
+    b.onclick = () => setPc(k); chips.appendChild(b);
+  });
+  ['#pcA', '#pcB'].forEach(id => $(id).addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d.,-]/g, ''); pcUpdate(); }));
+  $('#pcCopy').addEventListener('click', () => { if (Number.isFinite(pc.res)) copyText(toRaw(pc.res)); });
+  $('#pcInsert').addEventListener('click', () => {
+    if (!Number.isFinite(pc.res)) return;
+    expr = norm(toRaw(pc.res)); done = false; err = null; go('calc'); render();
+  });
+  setPc('of');
 }
 
 /* ── Tip ── */
@@ -1065,9 +1104,10 @@ function tipUpdate() {
   $('#tpTip').textContent = fmtMoney(grand - bill);
   $('#tpTotal').textContent = fmtMoney(grand);
   $('#tpPeople').textContent = tipPeople;
-  $('#tpRound').textContent = tipRound ? 'Rounding up ✓' : 'Round up each share';
+  $('#tpRound').classList.toggle('on', tipRound);
+  $('#tpRound').setAttribute('aria-pressed', tipRound);
 }
-function initTipPct() {
+function initTip() {
   $$('#tpChips .chip').forEach(c => c.onclick = () => { tipPct = +c.dataset.v; $('#tpCustom').value = ''; syncTipChips(); tipUpdate(); });
   $('#tpCustom').addEventListener('input', e => {
     e.target.value = e.target.value.replace(/[^\d.,]/g, '');
@@ -1085,13 +1125,13 @@ function setTab(i) {
   $('#toolInd').style.transform = `translateX(${i * 100}%)`;
   $$('#toolTabs .tab').forEach((t, n) => t.classList.toggle('active', n === i));
   $$('.pane').forEach((p, n) => p.classList.toggle('active', n === i));
+  if (i === 0) fitField($('#cvOut'), 28, 15);
+  if (i === 1) fitField($('#pcOut'), 28, 15);
 }
 function initTools() {
   if (toolsReady) return; toolsReady = true;
   $$('#toolTabs .tab').forEach((t, i) => t.addEventListener('click', () => setTab(i)));
-  initConvert(); initTipPct();
-  $$('[data-p]').forEach(i => i.addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d.,-]/g, ''); percentUpdate(); }));
-  percentUpdate(); tipUpdate();
+  initConvert(); initPercent(); initTip(); tipUpdate();
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -1125,7 +1165,6 @@ function initializeWidget() {
     CFG.hi   = p.hi !== 0;
     CFG.tl   = p.tl !== 0;
     CFG.cu   = p.cu !== 0;
-    CFG.sn   = p.sn === 1;
     CFG.fc   = /^[A-Z]{3}$/.test(p.fc) ? p.fc : 'USD';
     CFG.tc   = /^[A-Z]{3}$/.test(p.tc) ? p.tc : 'EUR';
     CFG.tier = p.t === 'basic' ? 'basic' : 'pro';
